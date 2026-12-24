@@ -53,3 +53,5 @@ spec:
     resources:
       requests:
         cpu: 100m
+        # Chart default is 2Gi; peak use here is 68Mi and a rolling update needs room for two pods
+        memory: 256Mi
