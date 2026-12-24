@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h
-  url: https://istio-release.storage.googleapis.com/charts
+  url: https://blob.istio.io/istio-release/charts
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -47,6 +47,9 @@ spec:
         name: istio
         namespace: flux-system
   values:
+    global:
+      # 1.30 charts still default to registry.istio.io, shut down on 2026-12-16
+      hub: docker.io/istio
     resources:
       requests:
         cpu: 100m
