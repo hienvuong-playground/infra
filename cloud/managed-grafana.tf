@@ -11,6 +11,15 @@ resource "azurerm_dashboard_grafana" "main" {
   azure_monitor_workspace_integrations {
     resource_id = azurerm_monitor_workspace.main.id
   }
+
+  smtp {
+    enabled          = true
+    host             = "smtp.resend.com:587"
+    user             = "resend"
+    password         = var.resend_api_key
+    start_tls_policy = "MandatoryStartTLS"
+    from_address     = "grafana@alerts.${data.cloudflare_zone.main.name}"
+  }
 }
 
 resource "azurerm_role_assignment" "managed_grafana_monitoring_reader" {

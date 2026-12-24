@@ -134,6 +134,18 @@ resource "github_actions_organization_secret_repositories" "teams_alerts_webhook
   selected_repository_ids = [local.github_repo_ids.infra]
 }
 
+# Created by hand in Resend: sending access, only for alerts.hienvuong.com.
+resource "github_actions_organization_secret" "resend_api_key" {
+  secret_name = "RESEND_API_KEY"
+  visibility  = "selected"
+  value       = var.resend_api_key
+}
+
+resource "github_actions_organization_secret_repositories" "resend_api_key" {
+  secret_name             = github_actions_organization_secret.resend_api_key.secret_name
+  selected_repository_ids = [local.github_repo_ids.infra]
+}
+
 data "azuread_client_config" "current" {}
 
 resource "azuread_group" "admin" {

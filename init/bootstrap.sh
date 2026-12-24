@@ -73,6 +73,7 @@ else
   fi
 
   grep -q '^teams_alerts_webhook_url *= *"https://' "$TFVARS" || fail "$TFVARS: teams_alerts_webhook_url not set"
+  grep -q '^resend_api_key *= *"re_' "$TFVARS" || fail "$TFVARS: resend_api_key not set"
 fi
 
 if ((${#errors[@]})); then

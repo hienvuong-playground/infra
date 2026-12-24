@@ -58,12 +58,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TF_VAR_teams_alerts_webhook_url: ${{ secrets.TEAMS_ALERTS_WEBHOOK_URL }}
+          TF_VAR_resend_api_key: ${{ secrets.RESEND_API_KEY }}
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TF_VAR_teams_alerts_webhook_url: ${{ secrets.TEAMS_ALERTS_WEBHOOK_URL }}
+          TF_VAR_resend_api_key: ${{ secrets.RESEND_API_KEY }}
         run: terraform apply -auto-approve tfplan
 
   terraform-k8s:

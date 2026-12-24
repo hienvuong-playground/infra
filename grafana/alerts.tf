@@ -469,6 +469,10 @@ resource "grafana_contact_point" "teams" {
   teams {
     url = var.teams_alerts_webhook_url
   }
+
+  email {
+    addresses = ["hienvuong0403@gmail.com"]
+  }
 }
 
 # Same grouping as Alertmanager's example and the old Logic App batch (note 0034). Timers are Grafana's defaults.

@@ -17,3 +17,8 @@ variable "teams_alerts_webhook_url" {
   type      = string
   sensitive = true
 }
+
+variable "resend_api_key" {
+  type      = string
+  sensitive = true
+}
